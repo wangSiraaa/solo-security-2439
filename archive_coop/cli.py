@@ -136,6 +136,12 @@ def cmd_demo(args):
     run_demo(args.root)
 
 
+def cmd_lighting(args):
+    from .lighting_demo import run_lighting_demo
+
+    run_lighting_demo(args.root)
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="archive_coop", description="档案合作社：发份柜与恢复工作台")
     p.add_argument("--root", default="./archive_data", help="本地档案库目录")
@@ -178,6 +184,9 @@ def build_parser() -> argparse.ArgumentParser:
 
     dp = sub.add_parser("demo", help="运行任务规定的全套演练")
     dp.set_defaults(func=cmd_demo)
+
+    lp = sub.add_parser("lighting-demo", help="运行照明档案分层公开与外勤读取演练")
+    lp.set_defaults(func=cmd_lighting)
     return p
 
 
